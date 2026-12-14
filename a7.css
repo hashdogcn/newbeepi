@@ -102,6 +102,8 @@ h1 span {
 }
 .tagline { font-size: clamp(29px, 2.57vw, 39px); line-height: 1.33; font-weight: 600; letter-spacing: .01em }
 .intro { margin-top: 23px; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.85; color: var(--muted); text-wrap: pretty }
+.intro strong { color: var(--ink); font-weight: 650 }
+.intro span { white-space: nowrap }
 .hero-actions { display: flex; align-items: center; gap: 16px; margin-top: 37px }
 .watch { gap: 10px; background: #ffffff50; border: 1px solid #b5cbc1; padding-inline: 23px 26px }
 .watch:hover { border-color: var(--accent-text); background: white }
@@ -201,10 +203,25 @@ h1 span {
 
 /* Hardware and FAQ */
 .hardware { background: var(--paper) }
-.hardware-in, .faq { display: grid; grid-template-columns: 39% 53%; gap: 8%; padding-block: clamp(72px, 7vw, 110px) }
+.hardware-in, .faq { display: grid; grid-template-columns: 39% 53%; column-gap: 8%; padding-block: clamp(72px, 7vw, 110px) }
 h2 { font-size: clamp(32px, 3vw, 45px); line-height: 1.25; font-weight: 630; letter-spacing: -.025em }
 .eyebrow + h2 { margin-top: 16px }
-.feature-list { margin-top: 38px }
+.hardware-head, .cpu-specs { grid-column: 1 / -1; display: flex; justify-content: space-between }
+.hardware-head { align-items: end }
+.hardware-head a {
+  display: inline-flex; align-items: center; gap: 6px; padding-block: 6px;
+  font-size: 14px; color: var(--accent-text); font-weight: 550;
+}
+.hardware-head a:hover { text-decoration: underline; text-underline-offset: 4px }
+.hardware-head .icon { width: 16px; height: 16px }
+.cpu-specs {
+  margin: 34px 0 42px; padding-block: 30px;
+  border-block: 1px solid #d4e2d9;
+}
+.cpu-specs div + div { padding-left: 5%; border-left: 1px solid #d4e2d9 }
+.cpu-specs dt { font-size: clamp(20px, 1.9vw, 29px); line-height: 1.25; font-weight: 650; letter-spacing: -.035em }
+.cpu-specs dd { font-size: 15px; margin: 7px 0 0; color: var(--muted) }
+.hardware-copy { align-self: center }
 details { border-bottom: 1px solid #d4e2d9 }
 summary {
   cursor: pointer; display: flex; align-items: center; list-style: none; gap: 16px;
@@ -218,7 +235,7 @@ details[open] summary .icon { transform: rotate(45deg) }
 details p, #info p { font-size: 16px; line-height: 1.85; color: var(--muted); margin: -4px 0 24px; text-wrap: pretty }
 .feature-list p { padding-left: 34px }
 .hardware-art {
-  position: relative; display: grid; place-items: center; min-height: min(34vw, 560px); max-height: 640px;
+  position: relative; display: grid; place-items: center; min-height: min(30vw, 465px); max-height: 640px;
   border-radius: 22px; background: #fff; border: 1px solid #e5eee7;
 }
 .inspection { cursor: zoom-in; width: 84%; position: relative; margin-bottom: 7% }
@@ -317,7 +334,9 @@ dialog::backdrop { background: #061d17a1; backdrop-filter: blur(7px) }
   .hero-in { min-height: max(49vw, 500px) }
   .hero-actions { margin-top: 30px }
   .intro { font-size: 16px; margin-top: 18px }
-  .hardware-in, .faq { grid-template-columns: 42% 52%; gap: 6% }
+  .hardware-in, .faq { grid-template-columns: 42% 52%; column-gap: 6% }
+  .cpu-specs div + div { padding-left: 3% }
+  .cpu-specs dd { font-size: 14px }
 }
 @media (min-width: 801px) and (max-width: 960px) {
   .brand { font-size: 22px; gap: 7px }
@@ -385,6 +404,15 @@ dialog::backdrop { background: #061d17a1; backdrop-filter: blur(7px) }
   .hardware-in, .faq { display: flex; flex-direction: column; gap: 30px; padding-block: 56px }
   .hardware-copy { display: contents }
   .hardware-in, .faq > div:first-child { display: flex; flex-direction: column; gap: 0 }
+  .hardware-head a { font-size: 13px; gap: 4px }
+  .cpu-specs {
+    margin: 24px 0 0; padding-block: 22px; display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 22px;
+  }
+  .cpu-specs div + div { padding: 0; border: 0 }
+  .cpu-specs div:nth-child(even) { padding-left: 9%; border-left: 1px solid #d4e2d9 }
+  .cpu-specs dt { font-size: clamp(16px, 4.65vw, 22px) }
+  .cpu-specs dd { margin-top: 4px; font-size: clamp(12px, 3.2vw, 14px) }
   .eyebrow { font-size: 11px }
   .eyebrow + h2 { margin-top: 12px }
   .hardware-art { overflow: hidden; margin-top: 26px; min-height: 0; aspect-ratio: 1.49; order: 2; border-radius: 16px }
@@ -409,7 +437,7 @@ dialog::backdrop { background: #061d17a1; backdrop-filter: blur(7px) }
   .footer-in small { order: 3; width: 100% }
 }
 @media (max-width: 385px) {
-  .wide { display: none }
+  .intro { font-size: clamp(13px, 4vw, 14px) }
   .header-actions { gap: 9px }
   .header-actions .pill { font-size: 12px; padding-inline: 11px; gap: 5px }
   .header-actions .icon { width: 13px }

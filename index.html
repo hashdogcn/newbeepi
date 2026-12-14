@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Newbee Pi A7 ｜ 双网口多系统单板计算机</title>
-  <meta name="description" content="Newbee Pi A7 配备双网口和主动散热，支持 Armbian、飞牛 fnOS、iStoreOS、Android 14、Windows、Android TV 和 iNextOS 七种操作系统。">
+  <title>Newbee Pi A7 ｜ RK3576 八核双网口单板计算机</title>
+  <meta name="description" content="Newbee Pi A7 搭载瑞芯微 RK3576 64 位八核处理器，最高主频 2.2 GHz，配备双网口和主动散热，支持 Armbian、飞牛 fnOS、iStoreOS、Android 14、Windows、Android TV 和 iNextOS 七种操作系统。">
   <link rel="icon" href="assets/newbeepi-icon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="assets/newbeepi.png">
   <meta name="theme-color" content="#f5faf2">
@@ -40,7 +40,7 @@
       <nav id="nav" aria-label="页面导航">
         <a href="#overview" aria-current="location">产品概览</a>
         <a href="#systems">系统支持</a>
-        <a href="#hardware">硬件接口</a>
+        <a href="#hardware">硬件规格</a>
         <a href="#faq">常见问题</a>
       </nav>
       <div class="header-actions">
@@ -57,7 +57,7 @@
           <div class="eyebrow" lang="en">Single Board Computer</div>
           <h1 id="product">Newbee Pi <span>A7</span></h1>
           <p class="tagline">一块小板，七种系统。</p>
-          <p class="intro">集成双网口与主动散热，可用于开发和办公，<br class="wide">也能搭建家庭 NAS、软路由或影音中心。</p>
+          <p class="intro">瑞芯微 <strong>RK3576</strong> 八核处理器，最高 <span>2.2 GHz。</span><br>双网口搭配主动散热，适合开发和家庭存储。</p>
           <div class="hero-actions">
             <a class="pill primary" href="#systems">探索系统<svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
             <button class="pill watch" data-open="demo"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>观看实拍</button>
@@ -136,9 +136,20 @@
 
     <section id="hardware" class="hardware">
       <div id="technology" class="wrap hardware-in">
+        <div class="hardware-head">
+          <div>
+            <div class="eyebrow" lang="en">Hardware</div>
+            <h2>硬件规格</h2>
+          </div>
+          <a href="https://www.rock-chips.com/a/cn/product/RK35xilie/2024/1015/2016.html" target="_blank" rel="noopener">芯片详情<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+        <dl class="cpu-specs" aria-label="RK3576 处理器参数">
+          <div><dt>瑞芯微 RK3576</dt><dd>64 位 Arm 八核处理器</dd></div>
+          <div><dt>2.2 GHz</dt><dd>CPU 最高主频</dd></div>
+          <div><dt>4 × Cortex-A72</dt><dd>共享 1 MB 二级缓存</dd></div>
+          <div><dt>4 × Cortex-A53</dt><dd>共享 512 KB 二级缓存</dd></div>
+        </dl>
         <div class="hardware-copy">
-          <div class="eyebrow" lang="en">Hardware</div>
-          <h2>硬件接口</h2>
           <div class="feature-list">
             <details name="features" open>
               <summary><span>01</span>双以太网口<svg class="icon"><use href="#plus"/></svg></summary>
@@ -199,7 +210,7 @@
         </details>
         <details name="faq">
           <summary>怎样查看板卡背面和接口细节？<svg class="icon"><use href="#plus"/></svg></summary>
-          <p>点击<button class="text-button" data-open="demo">观看实拍</button>，可以看到板卡正面、背面与接口。也可以在<a href="#hardware" class="text-button">硬件接口</a>中选中具体部件，放大实拍图查看。</p>
+          <p>点击<button class="text-button" data-open="demo">观看实拍</button>，可以看到板卡正面、背面与接口。也可以在<a href="#hardware" class="text-button">硬件规格</a>中选中具体部件，放大实拍图查看。</p>
         </details>
       </div>
     </section>
