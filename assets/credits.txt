@@ -1,0 +1,19 @@
+Newbee Pi A7
+
+标志、产品照片和视频由项目方提供。标志来自 NewbeePi Logo.pxd。主视觉是根据两张实拍照片制作的 AI 产品效果图，丝印和元件细节以实物为准。
+
+各系统的名称和标志用于指示所支持的系统，商标归相应权利人所有。
+Armbian    https://armbian.com/favicon.ico
+飞牛 fnOS   https://static2.fnnas.com/official/fnos-logo.png
+iStoreOS   https://site.istoreos.com/favicon.ico
+Android    https://simpleicons.org/?q=android
+Windows    https://www.microsoft.com/zh-cn/windows
+Android TV https://www.android.com/tv/（本页使用电视与安卓机器人的组合示意图标）
+iNextOS    https://www.inextos.com/favicon.svg
+
+The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License.
+https://creativecommons.org/licenses/by/3.0/
+https://developer.android.com/distribute/marketing-tools/brand-guidelines
+
+Geist is distributed under the SIL Open Font License 1.1. See geist-license.txt.
+https://github.com/vercel/geist-font
