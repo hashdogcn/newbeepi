@@ -76,16 +76,20 @@
               <span class="port-view"><img alt="" width="1800" height="2400" src="assets/a7-front.webp"></span>
             </button>
             <button class="shot" data-photo="3" aria-label="放大查看 A7 背面的双 M.2 插槽和 FPC 接口" inert>
-              <img class="back-view" alt="" width="592" height="498" src="assets/a7-back.webp">
+              <img class="board-view" alt="" width="1392" height="1392" src="assets/a7-back.webp">
+            </button>
+            <button class="shot" data-photo="4" aria-label="放大查看 A7 载板正面右上角的 TF 卡槽" inert>
+              <img class="board-view" alt="" width="1392" height="1392" src="assets/a7-tf.webp">
             </button>
           </div>
           <div class="controls">
             <button class="circle prev" aria-label="上一张"><svg class="icon"><use href="#chevron"/></svg></button>
             <div class="pager">
-              <button aria-label="产品效果图" aria-current="true"></button>
+              <button aria-label="A7 产品效果图" aria-current="true"></button>
               <button aria-label="顶部实拍"></button>
               <button aria-label="接口实拍"></button>
               <button aria-label="背面实拍"></button>
+              <button aria-label="TF 卡槽实拍"></button>
             </div>
             <button class="circle next" aria-label="下一张"><svg class="icon"><use href="#chevron"/></svg></button>
           </div>
@@ -185,7 +189,7 @@
             </details>
             <details name="features" data-feature="tf">
               <summary><span>08</span>TF 卡槽<svg class="icon"><use href="#plus"/></svg></summary>
-              <p>板载 1 个 TF 卡槽，可插入 microSD 卡扩展存储空间。</p>
+              <p>将载板正面朝上、网口朝向自己，右上角标有「TFCard」的金属卡槽就是 TF 卡槽。可插入 microSD 卡扩展存储空间。</p>
             </details>
           </div>
         </div>
@@ -202,19 +206,32 @@
             <span class="pin" data-feature="cooling" style="--x:43%;--y:24%">05</span>
           </button>
           <button class="inspection" data-photo="3" aria-label="放大查看背面 M.2 插槽和 FPC 排线座实拍" hidden>
-            <img class="back-view" alt="" width="592" height="498" src="assets/a7-back.webp">
-            <span class="back-marker" data-feature="m2" aria-hidden="true">
-              <svg viewBox="0 0 592 498">
-                <path d="M144 45 205 40 222 176 152 183Z M214 101H364 M152 183 222 176 238 334 160 341Z M230 249H382"/>
+            <img class="board-view" alt="" width="1392" height="1392" src="assets/a7-back.webp">
+            <span class="board-marker" data-feature="m2" aria-hidden="true">
+              <svg viewBox="0 0 1392 1392">
+                <rect x="383" y="95" width="201" height="440" rx="12"/>
+                <rect x="391" y="535" width="201" height="436" rx="12"/>
+                <path d="M584 310H918 M592 742H926"/>
               </svg>
-              <span style="left:61.5%;top:20.3%">M.2 · PCIE1</span>
-              <span style="left:64.5%;top:50%">M.2 · PCIE0</span>
+              <span style="left:65.95%;top:22.27%">M.2 · PCIE1</span>
+              <span style="left:66.52%;top:53.3%">M.2 · PCIE0</span>
             </span>
-            <span class="back-marker" data-feature="fpc" aria-hidden="true">
-              <svg viewBox="0 0 592 498">
-                <path d="M18 86 65 83 68 174 21 178Z M20 130H-18"/>
+            <span class="board-marker" data-feature="fpc" aria-hidden="true">
+              <svg viewBox="0 0 1392 1392">
+                <rect x="43" y="205" width="149" height="265" rx="12"/>
+                <path d="M43 338H-44"/>
               </svg>
-              <span style="right:103%;top:26.1%">FPC</span>
+              <span style="right:103%;top:24.28%">FPC</span>
+            </span>
+          </button>
+          <button class="inspection" data-photo="4" aria-label="放大查看载板正面右上角的 TF 卡槽" hidden>
+            <img class="board-view" alt="" width="1392" height="1392" src="assets/a7-tf.webp">
+            <span class="board-marker" data-feature="tf" aria-hidden="true">
+              <svg viewBox="0 0 1392 1392">
+                <rect x="1036" y="158" width="302" height="290" rx="16"/>
+                <path d="M1036 303H720"/>
+              </svg>
+              <span style="left:51.72%;top:21.77%">TF 卡槽</span>
             </span>
           </button>
           <button class="enlarge" aria-label="放大实拍图"><svg class="icon"><use href="#expand"/></svg></button>
@@ -242,7 +259,7 @@
         </details>
         <details name="faq">
           <summary>怎样查看板卡背面和接口细节？<svg class="icon"><use href="#plus"/></svg></summary>
-          <p>打开<button class="text-button" data-photo="3">背面实拍</button>查看双 M.2 插槽和 FPC 排线座，或在<a href="#hardware" class="text-button">硬件规格</a>中选择接口，查看对应的位置标注。</p>
+          <p>打开<button class="text-button" data-photo="3">背面实拍</button>查看双 M.2 插槽和 FPC 排线座，或打开<button class="text-button" data-photo="4">TF 卡槽实拍</button>查看卡槽位置。也可以在<a href="#hardware" class="text-button">硬件规格</a>中选择接口，查看对应标注。</p>
         </details>
       </div>
     </section>
@@ -307,7 +324,7 @@
   </dialog>
   <dialog id="zoom" aria-label="板卡大图">
     <button class="close" aria-label="关闭大图"><svg class="icon"><use href="#cross"/></svg></button>
-    <img alt="">
+    <div class="zoom-frame"><img alt=""></div>
     <div class="zoom-controls">
       <button class="circle prev" aria-label="上一张"><svg class="icon"><use href="#chevron"/></svg></button>
       <span aria-live="polite"></span>

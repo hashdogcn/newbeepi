@@ -73,16 +73,22 @@ find('.enlarge').addEventListener('click', () => find('.inspection:not([hidden])
 showFeature();
 
 // The gallery and hardware details share the same full-size photos.
-const photos = [
-  ['assets/a7.webp', 'A7 产品效果图'],
-  ['assets/a7-top.webp', '顶部实拍'],
-  ['assets/a7-front.webp', '接口实拍'],
-  ['assets/a7-back.webp', '背面实拍']
-];
-const wrapIndex = index => (index + photos.length) % photos.length;
 const shots = all('.shot');
 const dots = all('.pager button');
+const photos = shots.map((shot, index) => ({
+  src: find('img', shot).getAttribute('src'),
+  label: dots[index].getAttribute('aria-label'),
+  square: !!find('.board-view', shot)
+}));
+const wrapIndex = index => (index + photos.length) % photos.length;
 const zoom = find('#zoom');
+const zoomFrame = find('.zoom-frame', zoom);
+// Reuse the slot outline so it stays aligned in both views.
+const tfMarker = find('.inspection [data-feature="tf"]');
+const tfPhoto = Number(tfMarker.closest('.inspection').dataset.photo);
+const zoomMarker = tfMarker.cloneNode(true);
+zoomMarker.classList.add('show');
+zoomFrame.append(zoomMarker);
 let current = 0;
 let zoomIndex = 0;
 
@@ -94,12 +100,14 @@ function selectPhoto(index) {
     if (i === current) dots[i].setAttribute('aria-current', 'true');
     else dots[i].removeAttribute('aria-current');
   });
-  find('#position').textContent = (current + 1) + ' / ' + photos.length + ' ' + photos[current][1];
+  find('#position').textContent = (current + 1) + ' / ' + photos.length + ' ' + photos[current].label;
 }
 
 function showLarge(index) {
   zoomIndex = wrapIndex(index);
-  const [src, label] = photos[zoomIndex];
+  const {src, label, square} = photos[zoomIndex];
+  zoomFrame.classList.toggle('square', square);
+  zoomMarker.hidden = zoomIndex !== tfPhoto;
   const image = find('img', zoom);
   image.src = src;
   image.alt = label;
