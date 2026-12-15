@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Newbee Pi A7 ｜ RK3576 八核双网口单板计算机</title>
-  <meta name="description" content="Newbee Pi A7 搭载瑞芯微 RK3576 64 位八核处理器，最高主频 2.2 GHz，配备双网口和主动散热，支持 Armbian、飞牛 fnOS、iStoreOS、Android 14、Windows、Android TV 和 iNextOS 七种操作系统。">
+  <meta name="description" content="Newbee Pi A7 搭载瑞芯微 RK3576 64 位八核处理器，最高主频 2.2 GHz，配备双网口和主动散热，背面设有两个 M.2 插槽和一个 16 针 FPC 接口。支持 Armbian、飞牛 fnOS、iStoreOS、Android 14、Windows、Android TV 和 iNextOS 七种操作系统。">
   <link rel="icon" href="assets/newbeepi-icon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="assets/newbeepi.png">
   <meta name="theme-color" content="#f5faf2">
@@ -57,7 +57,7 @@
           <div class="eyebrow" lang="en">Single Board Computer</div>
           <h1 id="product">Newbee Pi <span>A7</span></h1>
           <p class="tagline">一块小板，七种系统。</p>
-          <p class="intro">瑞芯微 <strong>RK3576</strong> 八核处理器，最高 <span>2.2 GHz。</span><br>双网口搭配主动散热，适合开发和家庭存储。</p>
+          <p class="intro">瑞芯微 <strong>RK3576</strong> 八核处理器，最高 <span>2.2 GHz。</span><br>配备双网口、双 M.2 插槽和 <span>16 针 FPC 接口。</span></p>
           <div class="hero-actions">
             <a class="pill primary" href="#systems">探索系统<svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
             <button class="pill watch" data-open="demo"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>观看实拍</button>
@@ -75,6 +75,9 @@
             <button class="shot" data-photo="2" aria-label="放大查看 A7 接口实拍" inert>
               <span class="port-view"><img alt="" width="1800" height="2400" src="assets/a7-front.webp"></span>
             </button>
+            <button class="shot" data-photo="3" aria-label="放大查看 A7 背面的双 M.2 插槽和 FPC 接口" inert>
+              <img class="back-view" alt="" width="592" height="498" src="assets/a7-back.webp">
+            </button>
           </div>
           <div class="controls">
             <button class="circle prev" aria-label="上一张"><svg class="icon"><use href="#chevron"/></svg></button>
@@ -82,6 +85,7 @@
               <button aria-label="产品效果图" aria-current="true"></button>
               <button aria-label="顶部实拍"></button>
               <button aria-label="接口实拍"></button>
+              <button aria-label="背面实拍"></button>
             </div>
             <button class="circle next" aria-label="下一张"><svg class="icon"><use href="#chevron"/></svg></button>
           </div>
@@ -151,39 +155,67 @@
         </dl>
         <div class="hardware-copy">
           <div class="feature-list">
-            <details name="features" open>
+            <details name="features" data-feature="ethernet" open>
               <summary><span>01</span>双以太网口<svg class="icon"><use href="#plus"/></svg></summary>
               <p>两个 RJ45 接口分别标记为 ETH0 和 ETH1。搭建软路由时，可以一个接入外网，另一个连接局域网。</p>
             </details>
-            <details name="features">
+            <details name="features" data-feature="hdmi">
               <summary><span>02</span>HDMI 显示输出<svg class="icon"><use href="#plus"/></svg></summary>
               <p>左侧是竖置的 HDMI 接口，可连接显示器或电视，用于桌面开发、应用演示和影音播放。</p>
             </details>
-            <details name="features">
+            <details name="features" data-feature="usb">
               <summary><span>03</span>USB 3.0 OTG<svg class="icon"><use href="#plus"/></svg></summary>
               <p>蓝色 USB-A 接口位于网口右侧，可接入键盘、鼠标或移动存储设备。实际工作模式取决于所用系统。</p>
             </details>
-            <details name="features">
+            <details name="features" data-feature="power">
               <summary><span>04</span>USB-C 供电<svg class="icon"><use href="#plus"/></svg></summary>
               <p>最右边的 USB-C 接口用于供电，板上标注为 PWR-IN 5V。它与旁边用于外设连接的 USB-A 接口分开。</p>
             </details>
-            <details name="features">
+            <details name="features" data-feature="cooling">
               <summary><span>05</span>主动散热<svg class="icon"><use href="#plus"/></svg></summary>
               <p>板卡上方的风扇与金属散热鳍片组成主动散热模组。安装到机箱时，给进出风口留出空间。</p>
+            </details>
+            <details name="features" data-feature="m2">
+              <summary><span>06</span>背面双 M.2 插槽<svg class="icon"><use href="#plus"/></svg></summary>
+              <p>板卡背面的两个 M.2 插槽上下排列，上方标为 PCIE1，下方标为 PCIE0。每个插槽右侧都有独立的安装区和固定孔。</p>
+            </details>
+            <details name="features" data-feature="fpc">
+              <summary><span>07</span>16 针 FPC 扩展接口<svg class="icon"><use href="#plus"/></svg></summary>
+              <p>背面 M.2 插槽左侧的白色排线座标有 GPIO。通过 16 针 FPC 排线，可引出 GPIO、PWM、SPI 和 I²C 等信号。</p>
+            </details>
+            <details name="features" data-feature="tf">
+              <summary><span>08</span>TF 卡槽<svg class="icon"><use href="#plus"/></svg></summary>
+              <p>板载 1 个 TF 卡槽，可插入 microSD 卡扩展存储空间。</p>
             </details>
           </div>
         </div>
         <div class="hardware-art">
           <button class="inspection" data-photo="2" aria-label="查看接口实拍原图">
             <span class="port-view"><img alt="" width="1800" height="2400" src="assets/a7-front.webp"></span>
-            <span class="pin show" style="--x:38%" data-label="ETH0 / ETH1">01</span>
-            <span class="pin" style="--x:7%" data-label="HDMI">02</span>
-            <span class="pin" style="--x:76%" data-label="USB-A">03</span>
-            <span class="pin" style="--x:94%" data-label="USB-C">04</span>
+            <span class="pin show" data-feature="ethernet" style="--x:38%" data-label="ETH0 / ETH1">01</span>
+            <span class="pin" data-feature="hdmi" style="--x:7%" data-label="HDMI">02</span>
+            <span class="pin" data-feature="usb" style="--x:76%" data-label="USB-A">03</span>
+            <span class="pin" data-feature="power" style="--x:94%" data-label="USB-C">04</span>
           </button>
           <button class="inspection" data-photo="1" aria-label="查看散热实拍原图" hidden>
             <span class="top-view"><img alt="" width="1800" height="2400" src="assets/a7-top.webp"></span>
-            <span class="pin" style="--x:43%;--y:24%">05</span>
+            <span class="pin" data-feature="cooling" style="--x:43%;--y:24%">05</span>
+          </button>
+          <button class="inspection" data-photo="3" aria-label="放大查看背面 M.2 插槽和 FPC 排线座实拍" hidden>
+            <img class="back-view" alt="" width="592" height="498" src="assets/a7-back.webp">
+            <span class="back-marker" data-feature="m2" aria-hidden="true">
+              <svg viewBox="0 0 592 498">
+                <path d="M144 45 205 40 222 176 152 183Z M214 101H364 M152 183 222 176 238 334 160 341Z M230 249H382"/>
+              </svg>
+              <span style="left:61.5%;top:20.3%">M.2 · PCIE1</span>
+              <span style="left:64.5%;top:50%">M.2 · PCIE0</span>
+            </span>
+            <span class="back-marker" data-feature="fpc" aria-hidden="true">
+              <svg viewBox="0 0 592 498">
+                <path d="M18 86 65 83 68 174 21 178Z M20 130H-18"/>
+              </svg>
+              <span style="right:103%;top:26.1%">FPC</span>
+            </span>
           </button>
           <button class="enlarge" aria-label="放大实拍图"><svg class="icon"><use href="#expand"/></svg></button>
         </div>
@@ -210,7 +242,7 @@
         </details>
         <details name="faq">
           <summary>怎样查看板卡背面和接口细节？<svg class="icon"><use href="#plus"/></svg></summary>
-          <p>点击<button class="text-button" data-open="demo">观看实拍</button>，可以看到板卡正面、背面与接口。也可以在<a href="#hardware" class="text-button">硬件规格</a>中选中具体部件，放大实拍图查看。</p>
+          <p>打开<button class="text-button" data-photo="3">背面实拍</button>查看双 M.2 插槽和 FPC 排线座，或在<a href="#hardware" class="text-button">硬件规格</a>中选择接口，查看对应的位置标注。</p>
         </details>
       </div>
     </section>

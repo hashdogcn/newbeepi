@@ -59,23 +59,25 @@ all('a[href="#systems"]').forEach(link => link.addEventListener('click', explore
 if (location.hash === '#systems') explore();
 
 const features = all('.feature-list details');
-const pins = all('.pin');
-const [front, topSide] = all('.inspection');
+const inspections = all('.inspection');
+const markers = all('.inspection [data-feature]');
 function showFeature() {
-  const index = features.findIndex(item => item.open);
-  front.hidden = index === 4;
-  topSide.hidden = !front.hidden;
-  pins.forEach((pin, i) => pin.classList.toggle('show', i === index));
+  const feature = features.find(item => item.open)?.dataset.feature;
+  const marker = markers.find(item => item.dataset.feature === feature);
+  const view = marker?.closest('.inspection') || inspections[0];
+  inspections.forEach(item => item.hidden = item !== view);
+  markers.forEach(item => item.classList.toggle('show', item === marker));
 }
 features.forEach(item => item.addEventListener('toggle', showFeature));
 find('.enlarge').addEventListener('click', () => find('.inspection:not([hidden])').click());
 showFeature();
 
-// The product gallery uses cutouts. Opening a view reveals the uncropped image.
+// The gallery and hardware details share the same full-size photos.
 const photos = [
   ['assets/a7.webp', 'A7 产品效果图'],
   ['assets/a7-top.webp', '顶部实拍'],
-  ['assets/a7-front.webp', '接口实拍']
+  ['assets/a7-front.webp', '接口实拍'],
+  ['assets/a7-back.webp', '背面实拍']
 ];
 const wrapIndex = index => (index + photos.length) % photos.length;
 const shots = all('.shot');
